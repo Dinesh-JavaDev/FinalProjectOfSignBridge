@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PDF Viewer</title>
+<style>
+body { margin: 0; background: #333; font-family: sans-serif; }
+.page { display: block; margin: 10px auto; max-width: 900px; }
+img { width: 100%; display: block; border: 1px solid #666; }
+.label { color: white; text-align: center; padding: 5px; background: #555; }
+</style>
+</head>
+<body>
+<div id="pages">
+</div>
+<script>
+const totalPages = 52;
+const container = document.getElementById('pages');
+for (let i = 1; i <= totalPages; i++) {
+  const num = String(i).padStart(2, '0');
+  const div = document.createElement('div');
+  div.className = 'page';
+  div.innerHTML = `<div class="label">Page ${i}</div><img src="pdf_pages/page_${num}.png" alt="Page ${i}" id="page-${i}">`;
+  container.appendChild(div);
+}
+</script>
+</body>
+</html>

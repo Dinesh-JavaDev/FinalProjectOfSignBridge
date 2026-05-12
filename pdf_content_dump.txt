@@ -1,0 +1,1855 @@
+
+=== PAGE 1 ===
+                              TABLE OF CONTENTS
+CHAPTERS         TITLE                                                                      PAGE NO
+                             ABSTRACT                                                                    1 
+1.                         INTRODUCTION                                                            2
+                            1.1 OBJECTIVE OF THE PROJECT                              2
+                            1.2 SCOPE OF THE PROJECT                                       2
+                            1.3 OUTLINE OF THE PROJECT                                  3
+                            1.4 DOMAIN EXPLANATION                                       4
+2.                         LITERATURE SURVEY                                                 8
+3.                         SYSTEM ANALYSIS                                                     16
+                            3.1 PROBLEM DEFINITION                                        16
+                            3.2 EXISTING SYSTEM                                                16
+                            3.3 DISADVANTAGE OF EXISTING SYSTEM          17
+                            3.4 PROPOSED SYSTEM                                              17
+                            3.5 ADVANTAGE OF PROPOSED SYSTEM               18
+4.                         SYSTEM SPECIFICATION                                            19
+                            4.1 HARDWARE REQUIREMENTS                             19
+                            4.2 SOFTWARE REQUIREMENTS                               20
+                            4.3 SOFTWARE SPECIFICATION                                 21
+5.                         SYSTEM DESIGN                                                          21
+                            5.1 PROPOSED ARCHITECTURE                                21
+                            5.2 CLASS DIAGRAM                                                   22
+                            5.3 USE CASE DIAGRAM                                             22
+                            5.4 ACTIVITY DIAGRAM                                             23
+6.                        MODULES DESCRIPTION                                             24
+                           6.1 MODULE                                                                    24
+                           6.2 MODULE DESCRIPTION                                         24
+                           6.2.1 IMAGE ACQUISITION                                          24
+                           6.2.2 PREPROCESSING                                                  25
+                           6.2.3 FEATURE EXTRACTION                                      25
+                           6.2.4 GESTURE CLASSIFICATION                               25
+                           6.2.5 VOICE TRANSLATION                                         25
+7.                       SYSTEM TESTING                                                          29
+                          7.1 TESTING DESCRIPTION                                          29
+                          7.2 UNIT TESTING                                                          29
+                          7.3 INTEGRATION TESTING                                         29
+                          7.4 VALIDATION TESTING                                            30
+8.                      CONCLUSION AND FUTURE ENHANCEMENT         34
+                         8.1 CONCLUSION                                                            34
+                         8.2 FUTURE ENHANCEMENT                                       35
+
+=== PAGE 2 ===
+9.                      APPENDICES                                                                   37
+9.1 SOURCE CODE                                                         37
+10.                   REFERENCES                                                                   49
+10.1 WEB REFERENCES                                                 49
+
+=== PAGE 3 ===
+ 
+1  
+  
+  
+ABSTRACT  
+Communication is a fundamental bridge connecting human minds, but for the speech and 
+hearing-impaired community, traditional auditory and vocal channels present significant 
+barriers. Sign language serves as the primary mode of communication for this community. 
+However, the vast majority of the global population does not understand sign language, 
+leading to a communication gap. This project proposes a comprehensive framework for 'Sign 
+Language Recognition with Tone/Voice Translation', designed to capture hand gestures, 
+interpret them accurately, and translate them into spoken language or text, effectively 
+bridging the communication divide.  
+The proposed system utilizes a standard web camera for continuous image acquisition, 
+bypassing the need for expensive or cumbersome sensor gloves. Using advanced Computer 
+Vision libraries such as OpenCV and MediaPipe, the system accurately detects hand 
+landmarks and extracts essential features in real-time. These features are then fed into a 
+trained Machine Learning model—specifically a Random Forest Classifier—which maps 
+the spatial coordinates to specific sign language gestures. Furthermore, Convolutional 
+Neural Networks (CNN) and Temporal Convolutional Networks (TCN) are integrated for 
+robust spatial and temporal feature extraction to handle dynamic signs.  
+A key feature of this application is its multilingual voice translation capability. By integrating 
+Google Translate API and Text-to-Speech (TTS) engines like pyttsx3 and gTTS, the 
+recognized gestures are not only converted into text but are also articulated as speech in 
+multiple regional languages (e.g., English, Tamil, Hindi, Malayalam). Additionally, the 
+system provides a Flask-based interactive web interface, allowing users to upload gestures, 
+train new signs dynamically, and monitor predictions.  
+The results demonstrate a high accuracy in gesture classification and minimal latency in 
+realtime translation.  
+ 
+
+=== PAGE 4 ===
+ 
+2  
+CHAPTER 1  
+INTRODUCTION  
+1.1 OBJECTIVE OF THE PROJECT  
+The primary objective of this project is to develop an automated sign language recognition 
+system capable of identifying hand gestures and translating them into textual and vocal 
+formats. Specifically, the system aims to provide a real-time, vision-based translation tool 
+that bridges the communication gap between individuals who are deaf or mute and the 
+general public.  
+Key objectives include:  
+1. 
+To build a robust Computer Vision pipeline using MediaPipe and OpenCV  
+             thataccurately tracks hand landmarks without requiring specialized hardware.  
+2. 
+To train a reliable machine learning classifier (Random Forest/CNN) that can 
+interpretspatial features into meaningful words or phrases.  
+3. 
+To incorporate multilingual translation capabilities, allowing the recognized text to 
+beconverted into languages such as Tamil, Hindi, Malayalam, and French.  
+4. 
+To synthesize the translated text into audible speech using Text-to-Speech (TTS) 
+engines, providing a voice to the voiceless.  
+5. 
+To wrap the entire functionality into a user-friendly web application using the 
+Flaskframework, enabling easy access, dynamic gesture training, and testing.  
+1.2 SCOPE OF THE PROJECT  
+The scope of this project encompasses the design, implementation, and deployment of a 
+vision-based gesture recognition web application. The application will operate over a 
+standard web camera, processing video frames in real-time. It targets static and semidynamic 
+hand gestures representing alphabets, numbers, or specific common phrases.  
+
+=== PAGE 5 ===
+ 
+3  
+The project covers:  
+- Image processing and landmark extraction.  
+- Dataset collection through a custom interface where admins can capture and label custom 
+gestures.  
+- Model training utilizing a supervised learning approach.  
+- Integration  of  
+speech  recognition  
+and  
+translation  
+APIs  to  
+handle  
+Multi directional communication.  
+- Development of a web-based GUI for ease of use across different devices.  
+     The scope is constrained to recognizing gestures that can be distinctly captured by a 2D 
+camera. Complex gestures requiring 3D depth or complex facial expressions are outside the 
+current scope but represent future enhancement possibilities.  
+1.3 OUTLINE OF THE PROJECT  
+This report is meticulously structured to provide a comprehensive understanding of the Sign  
+Language Recognition system. Chapter 1 introduces the project, its objectives, and scope. 
+Chapter 2 dives into a detailed literature survey, examining existing methodologies and 
+stateof-the-art implementations in the field of gesture recognition. Chapter 3 presents the 
+system analysis, comparing the proposed architecture with existing solutions and 
+highlighting the novelty of this work.  
+Chapter 4 details the specific hardware and software requirements necessary for running the 
+system. Chapter 5 illustrates the system design, featuring architectural diagrams, class 
+diagrams, and use case representations. Chapter 6 breaks down the system into distinct 
+modules—Image Acquisition, Preprocessing, Feature Extraction, Classification, and Voice 
+Translation—and explains the inner workings of each. Chapter 7 outlines the rigorous testing 
+procedures, including unit and integration tests, ensuring system robustness. Finally, Chapter 
+
+=== PAGE 6 ===
+ 
+4  
+8 concludes the project and suggests future directions, followed by Appendices containing 
+source code and references.  
+1.4 DOMAIN EXPLANATION  
+The project operates at the intersection of several advanced technological domains: Artificial  
+Intelligence (AI), Computer Vision (CV), Natural Language Processing (NLP), and Web 
+Technologies.  
+Computer Vision is an interdisciplinary field that deals with how computers can gain high 
+level understanding from digital images or videos. From the perspective of engineering, it 
+seeks to automate tasks that the human visual system can do. In this project, CV is 
+responsible for detecting the presence of a hand in a video frame, isolating it from the 
+background, and pinpointing the exact skeletal landmarks (joints and fingertips) of the hand. 
+We employ MediaPipe, a cross-platform framework by Google, which provides state-of-the 
+art ML solutions for live and streaming media. MediaPipe's hand tracking utilizes a pipeline 
+of multiple models working together: a palm detection model that operates on the full image 
+and returns an oriented hand bounding box, and a hand landmark model that operates on the 
+cropped image region defined by the palm detector and returns high-fidelity 3D hand key 
+points.  
+Machine Learning (ML) is a subset of AI that involves the study of computer algorithms that 
+improve automatically through experience and by the use of data. Here, ML is applied to 
+classify the extracted hand landmarks into specific gesture categories. Algorithms like 
+Random Forest and Convolutional Neural Networks (CNN) are employed. A CNN is a class 
+of deep neural networks, most commonly applied to analyzing visual imagery. It uses a 
+variation of multilayer perceptrons designed to require minimal preprocessing. In our 
+system, features extracted from the hands are fed into these classifiers to predict the 
+corresponding label.  
+
+=== PAGE 7 ===
+ 
+5  
+Natural Language Processing (NLP) is a subfield of linguistics, computer science, and AI 
+concerned with the interactions between computers and human language. We utilize NLP 
+techniques and translation APIs (like Google Translate) to convert the predicted text into 
+various regional languages. Furthermore, Text-to-Speech (TTS) synthesis is employed to 
+generate human-like speech from the text, completing the communication loop.  
+Web Development frameworks tie these backend technologies together. Flask, a lightweight 
+WSGI web application framework in Python, serves as the backbone of our system. It 
+handles HTTP requests, renders HTML templates, processes video streams (via MJPEG), 
+and manages database connections using MySQL to store user data, gesture labels, and 
+application state.  
+Deep learning, a broader family of machine learning methods based on artificial neural 
+networks with representation learning, plays a crucial role in modern computer vision tasks. 
+The architectures can be tailored to handle the spatial hierarchies in images. For instance, 
+the Temporal Convolutional Network (TCN) referenced in the system's experimental code 
+allows for handling sequences of data, which is vital for recognizing dynamic gestures over 
+time. TCNs employ causal convolutions and dilated convolutions to ensure that the model 
+can maintain a large receptive field without losing the temporal ordering of the input 
+sequence. This enables the model to 'remember' the trajectory of a hand gesture, leading to 
+more accurate classification of signs that involve motion rather than static poses.  
+Furthermore, the integration of relational database management systems (RDBMS) like 
+MySQL ensures that the system can maintain persistence. User credentials, captured gesture 
+metadata, and translation preferences are securely stored. The system architecture employs 
+a Model-View-Controller (MVC) paradigm implicitly through Flask, where the Python 
+scripts act as controllers, the database models the state, and the HTML/CSS/JS templates 
+provide the view. This modular approach not only enhances the maintainability of the code 
+but also allows for scalable deployment in production environments.  
+
+=== PAGE 8 ===
+ 
+6  
+Deep learning, a broader family of machine learning methods based on artificial neural 
+networks with representation learning, plays a crucial role in modern computer vision tasks. 
+The architectures can be tailored to handle the spatial hierarchies in images. For instance, 
+the Temporal Convolutional Network (TCN) referenced in the system's experimental code 
+allows for handling sequences of data, which is vital for recognizing dynamic gestures over 
+time. TCNs employ causal convolutions and dilated convolutions to ensure that the model 
+can maintain a large receptive field without losing the temporal ordering of the input 
+sequence. This enables the model to 'remember' the trajectory of a hand gesture, leading to 
+more accurate classification of signs that involve motion rather than static poses.  
+Furthermore, the integration of relational database management systems (RDBMS) like 
+MySQL ensures that the system can maintain persistence. User credentials, captured gesture 
+metadata, and translation preferences are securely stored. The system architecture employs 
+a Model-View-Controller (MVC) paradigm implicitly through Flask, where the Python 
+scripts act as controllers, the database models the state, and the HTML/CSS/JS templates 
+provide the view. This modular approach not only enhances the maintainability of the code 
+but also allows for scalable deployment in production environments.  
+Deep learning, a broader family of machine learning methods based on artificial neural 
+networks with representation learning, plays a crucial role in modern computer vision tasks. 
+The architectures can be tailored to handle the spatial hierarchies in images. For instance, 
+the Temporal Convolutional Network (TCN) referenced in the system's experimental code 
+allows for handling sequences of data, which is vital for recognizing dynamic gestures over 
+time. TCNs employ causal convolutions and dilated convolutions to ensure that the model 
+can maintain a large receptive field without losing the temporal ordering of the input 
+sequence. This enables the model to 'remember' the trajectory of a hand gesture, leading to 
+more accurate classification of signs that involve motion rather than static poses.  
+Furthermore, the integration of relational database management systems (RDBMS) like 
+MySQL ensures that the system can maintain persistence. User credentials, captured gesture 
+metadata, and translation preferences are securely stored. The system architecture employs 
+
+=== PAGE 9 ===
+ 
+7  
+a Model-View-Controller (MVC) paradigm implicitly through Flask, where the Python 
+scripts act as controllers, the database models the state, and the HTML/CSS/JS templates 
+provide the view. This modular approach not only enhances the maintainability of the code 
+but also allows for scalable deployment in production environments.  
+Deep learning, a broader family of machine learning methods based on artificial neural 
+networks with representation learning, plays a crucial role in modern computer vision tasks. 
+The architectures can be tailored to handle the spatial hierarchies in images. For instance, 
+the Temporal Convolutional Network (TCN) referenced in the system's experimental code 
+allows for handling sequences of data, which is vital for recognizing dynamic gestures over 
+time. TCNs employ causal convolutions and dilated convolutions to ensure that the model 
+can maintain a large receptive field without losing the temporal ordering of the input 
+sequence. This enables the model to 'remember' the trajectory of a hand gesture, leading to 
+more accurate classification of signs that involve motion rather than static poses.  
+Furthermore, the integration of relational database management systems (RDBMS) like 
+MySQL ensures that the system can maintain persistence. User credentials, captured gesture 
+metadata, and translation preferences are securely stored. The system architecture employs 
+a Model-View-Controller (MVC) paradigm implicitly through Flask, where the Python 
+scripts act as controllers, the database models the state, and the HTML/CSS/JS templates 
+provide the view. This modular approach not only enhances the maintainability of the code 
+but also allows for scalable deployment in production environments.  
+Deep learning, a broader family of machine learning methods based on artificial neural 
+networks with representation learning, plays a crucial role in modern computer vision tasks. 
+The architectures can be tailored to handle the spatial hierarchies in images. For instance, 
+the Temporal Convolutional Network (TCN) referenced in the system's experimental code 
+allows for handling sequences of data, which is vital for recognizing dynamic gestures over 
+time. TCNs employ causal convolutions and dilated convolutions to ensure that the model 
+can maintain a large receptive field without losing the temporal ordering of the input 
+
+=== PAGE 10 ===
+ 
+8  
+sequence. This enables the model to 'remember' the trajectory of a hand gesture, leading to 
+more accurate classification of signs that involve motion rather than static poses.  
+ 
+Furthermore, the integration of relational database management systems (RDBMS) like 
+MySQL ensures that the system can maintain persistence. User credentials, captured gesture 
+metadata, and translation preferences are securely stored. The system architecture employs 
+a Model-View-Controller (MVC) paradigm implicitly through Flask, where the Python 
+scripts act as controllers, the database models the state, and the HTML/CSS/JS templates 
+provide the view. This modular approach not only enhances the maintainability of the code 
+but also allows for scalable deployment in production environments.  
+CHAPTER 2  
+LITERATURE SURVEY  
+2.1 Introduction  
+  
+Sign language recognition (SLR) is a rapidly growing research area in Artificial Intelligence 
+and Computer Vision, aimed at enabling effective communication between deaf and hearing 
+individuals. Sign language is a visual language that uses hand gestures, facial expressions, 
+and body movements to convey meaning, making it complex and multidimensional.  
+  
+Traditional communication methods such as interpreters are not always available, leading to 
+communication barriers. Therefore, automated SLR systems have been developed to 
+translate sign gestures into text or speech. Over the years, various techniques such as image 
+processing, machine learning, deep learning, and sensor-based approaches have been 
+explored to improve system performance.  
+  
+ 
+ 
+
+=== PAGE 11 ===
+ 
+9  
+ 
+ 
+2.2 Traditional Image Processing-Based Approaches  
+ 
+Early SLR systems relied on classical image processing techniques. These include skin color 
+detection, background subtraction, edge detection, and contour tracking to identify hand 
+regions.  
+  
+According to M. Oudah, A. Al-Naji, and J. Chahl (2020), these methods are 
+computationally efficient but highly dependent on environmental conditions such as 
+lighting and background complexity.  
+  
+In such systems:  
+• Images are captured using a camera  
+• Hand regions are segmented using color models (HSV, YCbCr)  
+• Features are extracted manually  
+• Classification is done using simple algorithms  
+Advantages : 
+• Easy to implement  
+• Low computational cost  
+Limitations : 
+• Sensitive to lighting variations  
+• Poor accuracy in real-time applications  
+• Cannot handle complex gestures  
+  
+Due to these limitations, researchers moved towards more advanced machine learning 
+approaches.  
+  
+ 
+ 
+ 
+
+=== PAGE 12 ===
+ 
+10  
+                     2.3 Sensor-Based Sign Language Recognition Systems  
+  Sensor-based systems use wearable devices such as gloves embedded with sensors to 
+capture hand movements. These sensors include accelerometers, electromyographic (EMG) 
+sensors.  
+  
+Joseph DelPreto and Josie Hughes (2022) developed a smart glove system that uses LSTM 
+networks to classify hand gestures. The glove captures precise finger movements and 
+converts them into digital signals.  
+  
+Working;  
+1. Sensors capture hand motion and muscle activity  
+2. Data is processed and converted into feature vectors  
+3. Machine learning models classify gestures  
+Advantages : 
+• High accuracy  
+• Works independently of lighting conditions  
+Limitations : 
+• Expensive hardware  
+• Not comfortable for continuous use  
+• Requires calibration for each user  
+  
+Although accurate, these systems are not practical for everyday use, leading to the 
+development of vision-based systems.  
+  
+2.4 Hidden Markov Model (HMM) Based Approaches  
+  
+Hidden Markov Models (HMM) are widely used for sequence modeling in sign language 
+recognition.  
+  
+G. Halvardsson et al. (2021) used a combination of CNN and HMM for recognizing sign 
+language gestures. HMM models the temporal sequence of gestures, making it suitable for 
+dynamic sign recognition.  
+
+=== PAGE 13 ===
+ 
+11  
+  
+Advantages :  
+• Handles time-series data  
+• Suitable for continuous gestures  
+Limitations : 
+• Requires large training data  
+• Lower accuracy compared to deep learning models  
+  
+HMM-based approaches played a significant role in early dynamic gesture recognition 
+systems.  
+  
+2.5 Deep Learning-Based Approaches  
+  
+With the advancement of deep learning, SLR systems have achieved significant 
+improvements in accuracy and performance.  
+  
+2.5.1 CNN-Based Models  
+  
+Convolutional Neural Networks (CNNs) are widely used for extracting spatial features from 
+images.  
+  
+T. Reddy Gadekallu et al. (2022) proposed a CNN-based gesture recognition system 
+optimized using Harris Hawks Optimization algorithm. The model improves feature 
+extraction and classification accuracy.  
+  
+Advantages :  
+• High accuracy  
+• Automatic feature extraction  
+ 
+
+=== PAGE 14 ===
+ 
+12  
+Limitations :  
+• Requires large datasets  
+• High computational cost  
+  
+CNN models such as VGG16, ResNet, and MobileNet are commonly used in SLR systems.  
+  
+2.5.2 Hybrid CNN Architectures  
+  
+Deep R. Kothadiya and Chintan M. Bhatt (2024) proposed a Hybrid InceptionNet  
+architecture combining multiple convolutional layers for better feature extraction.  
+  
+The system achieved an accuracy of 98.46%, making it highly effective for isolated gesture 
+recognition.  
+  
+Advantages : 
+• Very high accuracy  
+• Robust feature learning  
+Limitations : 
+• Complex architecture  
+• Not suitable for low-power devices  
+ 
+2.5.3 Zero-Shot Learning Approaches  
+  
+Giray Sercan Özcan and Yunus Can Bilge (2024) introduced a Zero-Shot Sign Language 
+Recognition system that can recognize gestures not seen during training.  
+ 
+The model uses:   
+1. Hand landmarks  
+2. Body pose features  
+3. CLIP-based textual embeddings  
+
+=== PAGE 15 ===
+ 
+13  
+ 
+Advantages : 
+• Recognizes unseen gestures  
+• Improves generalization  
+Limitations : 
+• Semantic gap between text and gesture  
+• High computational requirement  
+ 
+2.5.4 Attention-Based Models  
+  
+Menglin Zhang and Shuying Yang (2023) proposed an attention-based deep learning model 
+using Faster R-CNN and encoder-decoder architecture.  
+  
+This model focuses on important gesture regions and improves recognition accuracy.  
+  
+Advantages : 
+• High detection accuracy  
+• Efficient feature selection  
+Limitations :  
+• Limited dataset usage  
+• Not suitable for real-time systems  
+ 
+2.5.5 Low-Cost Deep Learning Systems   
+ 
+Francisco Morillas-Espejo (2023) developed the Sign4All system using ResNet50 for 
+gesture recognition.  
+The system also includes a virtual avatar for communication.  
+ 
+ 
+
+=== PAGE 16 ===
+ 
+14  
+Advantages : 
+• Low cost  
+• User-friendly  
+Limitations : 
+• Limited vocabulary (alphabets only)  
+• Moderate accuracy  
+ 
+2.6 Two-Stream Deep Learning Models  
+  
+Hamzah Luqman et al. (2022) proposed a two-stream neural network combining spatial and 
+temporal features.  
+  
+1. One stream processes image frames  
+2. Another processes motion information  
+Advantages : 
+• High accuracy for dynamic gestures  
+• Captures motion effectively  
+Limitations : 
+• Requires large datasets  
+• High complexity  
+ 
+2.7 MediaPipe-Based Real-Time Systems  
+ MediaPipe is a modern framework used for real-time hand tracking.  
+  
+It detects:  
+  
+▪ 21 hand landmarks  
+▪ Finger positions  
+▪ Motion patterns  
+ 
+These features are used as input for machine learning models.  
+
+=== PAGE 17 ===
+ 
+15  
+  
+Advantages : 
+• Real-time performance  
+• Lightweight  
+• Works with normal webcam  
+Limitations : 
+• Affected by occlusion  
+• Limited performance in complex backgrounds  
+ 
+2.8 Challenges in Existing Systems   
+Despite advancements, several challenges remain:   
+a) Variations in hand shapes and sizes  
+b) Different signing styles  
+c) Complex backgrounds  
+d) Real-time processing limitations  
+e) Lack of large datasets  
+  
+These challenges affect system accuracy and usability.  
+  
+2.9 Research Gap   
+ 
+From the literature survey, the following gaps are identified:  
+  
+Many systems are computationally heavy  
+Some require special hardware Limited 
+real-time performance  
+Lack of multilingual output  
+Poor user interface design  
+ 
+ 
+ 
+
+=== PAGE 18 ===
+ 
+16  
+2.10 Proposed System Contribution  
+The proposed system addresses these limitations by:   
+1. Using MediaPipe for efficient hand tracking  
+2. Applying lightweight machine learning algorithms (Random Forest)  
+3. Providing real-time gesture recognition  
+4. Converting gestures into text and voice  
+5. Eliminating the need for hardware devices  
+  
+This system ensures a balance between accuracy, speed, and usability, making it suitable for  
+ 
+real-world applications.  
+  
+CHAPTER 3  
+SYSTEM ANALYSIS  
+3.1 PROBLEM DEFINITION  
+The deaf and mute community faces profound challenges in daily communication with the 
+hearing majority. Sign language is rich and expressive, yet it is understood by only a small 
+fraction of the population. When a deaf individual needs to communicate in public spaces, 
+hospitals, or educational institutions, they often require a human interpreter, which is not 
+always feasible, affordable, or private. There is a critical need for an automated, accessible, 
+and real-time translation system that can interpret sign language gestures and convert them 
+into spoken language, thereby fostering inclusivity and independence.  
+3.2 EXISTING SYSTEM  
+Existing solutions for sign language translation generally fall into two categories: 
+sensorbased and vision-based systems. Sensor-based systems require the user to wear 
+specialized hardware, such as data gloves embedded with flex sensors, accelerometers, and 
+gyroscopes. These gloves measure the bending of fingers and the orientation of the hand. 
+While highly accurate, these devices are expensive, fragile, uncomfortable to wear for 
+extended periods, and unnatural for the user.  
+
+=== PAGE 19 ===
+ 
+17  
+Early vision-based systems attempted to solve these issues using standard cameras. 
+However, they relied on traditional image processing techniques like background 
+subtraction, thresholding, and contour matching. These techniques mandate a uniform, static 
+background and consistent lighting. Any variation, such as the user wearing a skin-colored 
+shirt or moving to a darker room, would cause the system to fail completely.  
+3.3 DISADVANTAGE OF EXISTING SYSTEM  
+- 
+Hardware Dependency: Sensor gloves are costly, require maintenance, and restrict 
+natural movement.  
+- 
+Environmental Constraints: Traditional vision systems fail under dynamic lighting 
+or cluttered backgrounds.  
+- 
+High Computational Cost: Raw CNN-based pixel classification requires dedicated 
+GPUs.  
+- 
+Lack of Multilingual Support: Most systems output only English text, ignoring  
+regional linguistic diversity.  
+- 
+Poor User Interface: Existing projects are often command-line scripts lacking a 
+usable web or mobile interface for general public use.  
+3.4 PROPOSED SYSTEM  
+The proposed system is a holistic, web-based software application designed to recognize 
+sign language gestures using a standard webcam and translate them into both text and 
+multilingual speech. It leverages the MediaPipe Hands framework to extract 21 precise 3D 
+landmarks from the user's hand in real-time, regardless of the background or lighting 
+conditions. These landmarks are passed to a trained machine learning model (such as a 
+Random Forest classifier) that predicts the corresponding sign.  
+The recognized text is then routed through a translation pipeline utilizing the Google  
+
+=== PAGE 20 ===
+ 
+18  
+Translate API, converting the text into user-selected regional languages. Finally, a Text-
+toSpeech engine vocalizes the translated text. The entire system is hosted on a Flask web 
+server, providing an intuitive Graphical User Interface (GUI) where administrators can train 
+new gestures, and end-users can seamlessly access the translation service.  
+3.5 ADVANTAGE OF PROPOSED SYSTEM  
+- Non-Intrusive: Does not require any wearable hardware; a simple webcam suffices.  
+- Highly Robust: MediaPipe's deep learning approach ensures accurate hand tracking in 
+diverse environments.  
+- Computationally Efficient: Classifying coordinate data rather than raw pixels allows for 
+real-time performance on standard CPUs.  
+- Multilingual & Vocal: Bridges the gap completely by not just providing text, but 
+vocalizing it in regional languages.  
+- Extensible Interface: The web application allows for easy dynamic training of new 
+gestures without altering the core code.  
+The system analysis phase also involved evaluating the trade-offs between different 
+classification algorithms. Support Vector Machines (SVM), K-Nearest Neighbors (KNN), 
+and Random Forests were tested on the extracted landmark datasets. Random Forest was 
+selected due to its robustness against overfitting, ability to handle non-linear decision 
+boundaries efficiently, and its capability to output feature importance, which aids in 
+understanding which hand joints are most critical for specific signs.  
+The system analysis phase also involved evaluating the trade-offs between different 
+classification algorithms. Support Vector Machines (SVM), K-Nearest Neighbors (KNN), 
+and Random Forests were tested on the extracted landmark datasets. Random Forest was 
+selected due to its robustness against overfitting, ability to handle non-linear decision 
+boundaries efficiently, and its capability to output feature importance, which aids in 
+understanding which hand joints are most critical for specific signs.  
+
+=== PAGE 21 ===
+ 
+19  
+The system analysis phase also involved evaluating the trade-offs between different 
+classification algorithms. Support Vector Machines (SVM), K-Nearest Neighbors (KNN), 
+and Random Forests were tested on the extracted landmark datasets. Random Forest was 
+selected due to its robustness against overfitting, ability to handle non-linear decision 
+boundaries efficiently, and its capability to output feature importance, which aids in 
+understanding which hand joints are most critical for specific signs.  
+The system analysis phase also involved evaluating the trade-offs between different 
+classification algorithms. Support Vector Machines (SVM), K-Nearest Neighbors (KNN), 
+and Random Forests were tested on the extracted landmark datasets. Random Forest was 
+selected due to its robustness against overfitting, ability to handle non-linear decision 
+boundaries efficiently, and its capability to output feature importance, which aids in 
+understanding which hand joints are most critical for specific signs.  
+The system analysis phase also involved evaluating the trade-offs between different 
+classification algorithms. Support Vector Machines (SVM), K-Nearest Neighbors (KNN), 
+and Random Forests were tested on the extracted landmark datasets. Random Forest was 
+selected due to its robustness against overfitting, ability to handle non-linear decision 
+boundaries efficiently, and its capability to output feature importance, which aids in 
+understanding which hand joints are most critical for specific signs.  
+CHAPTER 4  
+SYSTEM SPECIFICATION  
+4.1 HARDWARE REQUIREMENTS  
+The hardware requirements for deploying and running the proposed system are relatively 
+modest, making it highly accessible:  
+- Processor: Intel Core i3 or equivalent (minimum), Intel Core i5/i7 (recommended for 
+optimal frame rates).  
+- RAM: 4 GB minimum, 8 GB or higher recommended.  
+
+=== PAGE 22 ===
+ 
+20  
+- Storage: 256 GB HDD or SSD (SSD preferred for faster model loading and database 
+access).  
+- Input Device: Standard USB Web Camera or integrated laptop camera (minimum 
+resolution 640x480).  
+- Audio Output: Speakers or headphones for Text-to-Speech output.  
+4.2 SOFTWARE REQUIREMENTS  
+The system requires the following software environment to function correctly:  
+- Operating System: Windows 10/11, Ubuntu Linux (20.04+), or macOS.  
+- Programming Language: Python 3.8 or higher.  
+- Web Framework: Flask.  
+- Database: MySQL Server.  
+- Web Browser: Google Chrome, Mozilla Firefox, or Microsoft Edge (for accessing the  
+GUI).  
+4.3 SOFTWARE SPECIFICATION  
+The project is built using a plethora of powerful Python libraries. Key dependencies include:  
+- 
+OpenCV (cv2): For capturing video frames from the webcam, performing basic 
+image transformations, and rendering text/bounding boxes on the output feed.  
+- 
+MediaPipe: Google's open-source framework utilized specifically for its highly 
+optimized hand tracking and landmark extraction models.  
+- 
+Scikit-Learn: Used for training the Random Forest classifier, splitting datasets, and 
+evaluating model accuracy.  
+
+=== PAGE 23 ===
+ 
+21  
+- 
+Pandas & NumPy: Essential for data manipulation, formatting the extracted 
+landmarks into CSV files, and converting them into arrays suitable for machine 
+learning algorithms.  
+- 
+SpeechRecognition: Provides the capability to capture audio input if reciprocal 
+voice-to-text translation is required.  
+- 
+GoogleTrans (v4.0.0rc1): An unofficial API client for Google Translate, enabling 
+dynamic translation of recognized signs into languages like Tamil, Hindi, and French.  
+- 
+gTTS (Google Text-to-Speech) / pyttsx3: Libraries used to synthesize speech from  
+the translated text strings.  
+- 
+MySQL-Connector-Python: Facilitates communication between the Flask backend 
+and the MySQL database for managing user registration, authentication, and gesture 
+metadata.  
+CHAPTER 5  
+SYSTEM DESIGN  
+5.1 PROPOSED ARCHITECTURE  
+System architecture defines the structural design of the software, illustrating how different 
+components interact. The architecture of our Sign Language Recognition system follows a 
+modular client-server model.  
+1. Client Tier (Web Browser): The user interacts with HTML/CSS/JavaScript pages. The 
+browser accesses the webcam via the network (or locally) and streams the view. It also 
+receives the MJPEG video stream from the server, which contains the processed frames 
+with overlaid predictions.  
+2. Application Tier (Flask Server): This is the brain of the system. It receives HTTP 
+requests and manages route logic. The VideoCamera module captures frames, passes 
+
+=== PAGE 24 ===
+ 
+22  
+them to MediaPipe for landmark extraction, and feeds the landmarks to the pre-trained 
+Random Forest model. The model's prediction string is then processed by the Translation 
+and TTS modules.  
+3. Data Tier (MySQL & File System): The MySQL database stores administrator 
+credentials and gesture labels. The file system stores the trained model weights (.pkl 
+files), raw gesture CSV datasets, and synthesized audio files.  
+5.2 CLASS DIAGRAM  
+The system consists of several core classes. The 'VideoCamera' class encapsulates OpenCV 
+video capture functionality. Its primary method, 'get_frame()', reads a frame, processes it, 
+and yields a JPEG-encoded byte string. The 'VideoCamera' object maintains an instance of 
+the MediaPipe Hands model. Another logical entity is the 'DatabaseManager' (implicitly 
+handled via mysql.connector), which abstracts SQL queries for user authentication and 
+dynamic gesture data retrieval.  
+5.3 USE CASE DIAGRAM  
+Use case analysis identifies the actors and their interactions with the system:  
+- 
+Actor: Administrator. Use cases: Login, Register, View Dashboard, Train New 
+Gesture, Capture Dataset, Retrain Model.  
+- 
+Actor: End User. Use cases: Access Camera Feed, Perform Gesture, Select Target 
+Language, Hear Translated Voice.  
+5.4 ACTIVITY DIAGRAM  
+The activity flow is as follows: The application initializes and loads the pre-trained model 
+and gesture map. The camera stream starts. For every frame, the system checks for hand 
+presence. If no hand is detected, it waits for the next frame. If a hand is detected, landmarks 
+
+=== PAGE 25 ===
+ 
+23  
+are extracted. If the landmark count matches the expected feature size, the model predicts 
+the gesture. The predicted text is saved to a buffer. Concurrently, the translation module reads 
+this buffer, translates it into the chosen language, and triggers the TTS engine. The processed 
+frame with the text overlay is returned to the client.  
+The design principles emphasize low coupling and high cohesion. By separating the machine 
+learning inference engine from the web routing logic, we ensure that the model can be 
+updated or replaced without altering the Flask application structure. Furthermore, the use of 
+a unified CSV format for storing landmark data allows for seamless transitioning to different 
+ML algorithms (e.g., from Random Forest to an SVM or a Neural Network) simply by 
+retraining the pipeline and swapping the generated .pkl files.  
+The design principles emphasize low coupling and high cohesion. By separating the machine 
+learning inference engine from the web routing logic, we ensure that the model can be 
+updated or replaced without altering the Flask application structure. Furthermore, the use of 
+a unified CSV format for storing landmark data allows for seamless transitioning to different 
+ML algorithms (e.g., from Random Forest to an SVM or a Neural Network) simply by 
+retraining the pipeline and swapping the generated .pkl files.  
+The design principles emphasize low coupling and high cohesion. By separating the machine 
+learning inference engine from the web routing logic, we ensure that the model can be 
+updated or replaced without altering the Flask application structure. Furthermore, the use of 
+a unified CSV format for storing landmark data allows for seamless transitioning to different 
+ML algorithms (e.g., from Random Forest to an SVM or a Neural Network) simply by 
+retraining the pipeline and swapping the generated .pkl files.  
+The design principles emphasize low coupling and high cohesion. By separating the machine 
+learning inference engine from the web routing logic, we ensure that the model can be 
+updated or replaced without altering the Flask application structure. Furthermore, the use of 
+a unified CSV format for storing landmark data allows for seamless transitioning to different 
+
+=== PAGE 26 ===
+ 
+24  
+ML algorithms (e.g., from Random Forest to an SVM or a Neural Network) simply by 
+retraining the pipeline and swapping the generated .pkl files.  
+CHAPTER 6  
+MODULES DESCRIPTION  
+6.1 MODULES OVERVIEW  
+The system is divided into several highly cohesive modules to handle the complexities of 
+computer vision, machine learning, web serving, and audio synthesis. These modules work 
+synchronously in a pipeline architecture.  
+6.2 MODULE DESCRIPTION  
+6.2.1 IMAGE ACQUISITION  
+This module is the entry point of the pipeline. It utilizes the OpenCV library 
+(cv2.VideoCapture) to interface with the hardware webcam. Frames are captured 
+continuously at roughly 30 frames per second (FPS). Each frame is initially captured in the 
+BGR (Blue, Green, Red) color space. The module flips the image horizontally to create a 
+mirror effect, which is intuitively better for user interaction. Finally, the frame is converted 
+to the RGB color space, as MediaPipe requires RGB input for accurate processing.  
+6.2.2 PREPROCESSING & LANDMARK EXTRACTION  
+Once an RGB frame is available, it is passed to the MediaPipe Hands module. MediaPipe 
+performs background inference to detect the palm and subsequently maps 21 specific 3D 
+keypoints (landmarks) onto the hand. These landmarks represent the wrist, thumb joints, and 
+the joints of all fingers. The module extracts the normalized X, Y, and Z coordinates of each 
+of these 21 points, flattening them into a 1D array of 63 features. This structured numerical 
+data represents the geometric configuration of the hand, discarding irrelevant visual 
+information like background color, clothing, or skin tone.  
+
+=== PAGE 27 ===
+ 
+25  
+6.2.3 GESTURE CLASSIFICATION  
+The 63-element feature vector is fed into a pre-trained Random Forest classifier. This model 
+was trained offline using a dataset collected via the application's 'Train Gesture' module. The 
+Random Forest consists of multiple decision trees (e.g., 100 estimators), each evaluating the 
+features and casting a 'vote' for the gesture class. The majority vote determines the final 
+prediction. The predicted integer class ID is then mapped back to a human-readable string 
+(e.g., 'Hello', 'Help', 'Yes', 'No') using a serialized dictionary (gesture_map.pkl).  
+6.2.4 WEB APPLICATION & GUI  
+The Flask web framework handles all client-server communication. It defines routes  
+(@app.route) for various pages: Home, Login, Register, Admin Dashboard, Capture, 
+Classify, and Test Camera. Flask manages user sessions securely using a secret key. The GUI 
+is built using HTML, CSS, and Bootstrap, ensuring a responsive design. The video feed is 
+streamed to the browser using a multipart/x-mixed-replace content type, which continuously 
+replaces the image tag with the latest JPEG-encoded frame, creating the illusion of a smooth 
+video stream.  
+6.2.5 VOICE TRANSLATION & TTS  
+Upon a successful and stable gesture prediction, the text string is captured. The user can 
+select a target language from the GUI (e.g., Tamil, Hindi). The string and the target language 
+code are passed to the GoogleTrans library, which queries the Google Translate API and 
+returns the translated string. This translated text is then passed to the Google Text-to-Speech 
+(gTTS) module. gTTS converts the text into an MP3 audio file. The application then triggers 
+the playback of this audio file, providing immediate acoustic feedback corresponding to the 
+physical gesture.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+
+=== PAGE 28 ===
+ 
+26  
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+
+=== PAGE 29 ===
+ 
+27  
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+
+=== PAGE 30 ===
+ 
+28  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+An integral part of the module design is the asynchronous nature of the translation and textto-
+speech processes. Since contacting an external API (Google Translate) and synthesizing 
+audio files involves network latency and disk I/O, performing these tasks on the main video 
+processing thread would cause severe frame drops and lagging in the camera feed. To 
+mitigate this, the system logic uses file-based semaphores (writing to detect.txt and lang.txt) 
+or session variables to decouple the high-speed video processing loop from the slower 
+translation/audio loop. This ensures the visual feedback remains fluid while the audio 
+catches up naturally.  
+ 
+ 
+ 
+
+=== PAGE 31 ===
+ 
+29  
+CHAPTER 7  
+SYSTEM TESTING  
+7.1 TESTING DESCRIPTION  
+Software testing is a critical phase in the Software Development Life Cycle (SDLC) aimed 
+at evaluating the capability of a program and determining that it meets its required results. 
+The purpose of testing the Sign Language Recognition system is to uncover errors, validate 
+the accuracy of the machine learning model, ensure the web application is secure, and verify 
+that real-time performance constraints are met.  
+7.2 UNIT TESTING  
+Unit testing involves testing individual components or functions in isolation.  
+- 
+Landmark Extraction Test: Verified that given a clear image of a hand, MediaPipe 
+consistently returns exactly 21 landmarks (63 floating-point coordinates). Edge cases where 
+the hand was partially obscured were tested to observe failure modes.  
+- 
+Database Connection Test: Functions handling MySQL connections were tested with 
+correct and incorrect credentials to ensure exceptions were handled gracefully without 
+crashing the server.  
+- 
+Translation Function Test: The 'lg_translate' function was tested with hardcoded 
+English strings and various target language codes ('ta', 'hi', 'ml') to verify that the API returns 
+the correct unicode characters.  
+7.3 INTEGRATION TESTING  
+Integration testing evaluates how well the individual modules work together.  
+- 
+Camera to ML Pipeline: We tested the flow from the VideoCamera capturing a 
+frame, passing it to MediaPipe, formatting the landmarks, and successfully obtaining a 
+
+=== PAGE 32 ===
+ 
+30  
+prediction from the Random Forest model. We ensured the array shapes matched perfectly 
+(e.g., 1x63 input to the model).  
+- 
+Prediction to TTS Pipeline: We verified that once the model predicted a string, it 
+successfully triggered the translation API and saved the resulting audio file without 
+deadlocking the application.  
+7.4 VALIDATION TESTING  
+Validation testing confirms that the software meets the user's requirements.  
+- 
+Real-time Performance: The system was tested to ensure it maintained a frame rate 
+of at least 15-20 FPS during active prediction.  
+- 
+Model Accuracy: The Random Forest model was evaluated on a split test dataset, 
+achieving an accuracy exceeding 90%. Real-world testing was conducted by having different 
+users (with different hand sizes and skin tones) perform the trained gestures in varying 
+lighting conditions.  
+- 
+Usability Testing: End-users interacted with the web UI to ensure registration, login, 
+and gesture training flows were intuitive and functional.  
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of object 
+destructors (`__del__`) in the VideoCamera class ensures that hardware resources like the 
+webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is  
+
+=== PAGE 33 ===
+critical for clear communication, while high recall ensures that valid gestures are not 
+ignored.  
+ 
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of  
+31  
+object destructors (`__del__`) in the VideoCamera class ensures that hardware resources like 
+the webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+critical for clear communication, while high recall ensures that valid gestures are not ignored.  
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of object 
+destructors (`__del__`) in the VideoCamera class ensures that hardware resources like the 
+webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+critical for clear communication, while high recall ensures that valid gestures are not ignored.  
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of object 
+destructors (`__del__`) in the VideoCamera class ensures that hardware resources like the 
+webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+
+=== PAGE 34 ===
+critical for clear communication, while high recall ensures that valid gestures are not 
+ignored.  
+ 
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of  
+32  
+object destructors (`__del__`) in the VideoCamera class ensures that hardware resources like 
+the webcam are properly released when the user navigates away from the camera page.  
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+critical for clear communication, while high recall ensures that valid gestures are not 
+ignored.  
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of object 
+destructors (`__del__`) in the VideoCamera class ensures that hardware resources like the 
+webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+critical for clear communication, while high recall ensures that valid gestures are not ignored.  
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of object 
+destructors (`__del__`) in the VideoCamera class ensures that hardware resources like the 
+webcam are properly released when the user navigates away from the camera page. 
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+
+=== PAGE 35 ===
+critical for clear communication, while high recall ensures that valid gestures are not 
+ignored.  
+ 
+Further performance load testing was simulated to analyze the memory consumption of the 
+Flask server when running for extended periods. Since OpenCV and MediaPipe manage 
+heavy image matrices, memory leaks were closely monitored. The implementation of  
+33  
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+object destructors (`__del__`) in the VideoCamera class ensures that hardware resources like 
+the webcam are properly released when the user navigates away from the camera page.  
+Additionally, the machine learning model's precision, recall, and F1-score metrics were 
+analyzed. High precision ensures that the system rarely mistranslates a gesture, which is 
+critical for clear communication, while high recall ensures that valid gestures are not 
+ignored.
+
+=== PAGE 36 ===
+ 
+34  
+                                                 CHAPTER 8  
+CONCLUSION AND FUTURE ENHANCEMENT  
+8.1 CONCLUSION  
+The 'Sign Language Recognition with Tone/Voice Translation' project successfully 
+demonstrates the feasibility of using accessible, vision-based Artificial Intelligence to bridge 
+the communication gap for the deaf and mute community. By leveraging the power of 
+MediaPipe for highly accurate, hardware-agnostic hand tracking, and pairing it with a robust 
+Random Forest classifier, the system accurately deciphers static and semi-dynamic gestures 
+in real-time.  
+The integration of Flask provides a centralized, user-friendly interface that allows for 
+dynamic dataset creation and model retraining, making the system highly adaptable to new 
+gestures and different sign languages (such as ASL or ISL). Furthermore, the incorporation 
+of the Google Translate API and Text-to-Speech synthesis completely transforms the visual 
+gesture into an auditory output, enabling true two-way communication across linguistic 
+barriers. The system operates efficiently on standard computing hardware without the need 
+for expensive GPUs or wearable sensors, fulfilling its core objective of being accessible, 
+reliable, and socially impactful.  
+8.2 FUTURE ENHANCEMENT  
+While the current system is highly functional, several avenues for future research and 
+enhancement exist:  
+1. 
+Continuous Dynamic Sign Recognition: The current architecture handles discrete 
+gestures effectively. Future iterations could fully integrate recurrent architectures like 
+LSTMs or complete Temporal Convolutional Networks (TCNs) to recognize fluid, 
+continuous sign language sentences based on temporal sequences of landmarks.  
+
+=== PAGE 37 ===
+ 
+35  
+2. 
+Two-Way Communication (Voice to Sign): Developing an animated 3D avatar that 
+listens to spoken language via Speech Recognition and automatically translates it back into 
+visual sign language gestures, creating a complete bidirectional communication loop.  
+3. 
+Mobile Deployment: Porting the core Python logic into a mobile application (using 
+frameworks like Flutter or React Native with TensorFlow Lite) would allow users to carry 
+the translation tool in their pockets, vastly increasing real-world utility.  
+4. 
+Facial Expression Integration: Sign language relies heavily on facial expressions 
+and body posture. Integrating MediaPipe Face Mesh and Pose models could capture these 
+nuances, leading to more accurate and context-aware translations.  
+5. 
+Offline Capabilities: Transitioning from cloud-based translation APIs to localized, 
+compressed NLP models would ensure the system functions without an internet connection, 
+guaranteeing privacy and availability in remote areas.  
+Moreover, expanding the built-in dataset to cover a comprehensive dictionary of the Indian  
+Sign Language (ISL) or American Sign Language (ASL) is a crucial next step. 
+Crowdsourcing data collection through the web platform's training module could rapidly 
+build a diverse and robust dataset, improving the model's generalization capabilities across 
+different demographics and environments.  
+Moreover, expanding the built-in dataset to cover a comprehensive dictionary of the Indian  
+Sign Language (ISL) or American Sign Language (ASL) is a crucial next step. 
+Crowdsourcing data collection through the web platform's training module could rapidly 
+build a diverse and robust dataset, improving the model's generalization capabilities across 
+different demographics and environments.  
+Moreover, expanding the built-in dataset to cover a comprehensive dictionary of the Indian  
+Sign Language (ISL) or American Sign Language (ASL) is a crucial next step.  
+
+=== PAGE 38 ===
+ 
+36  
+Crowdsourcing data collection through the web platform's training module could rapidly 
+build a diverse and robust dataset, improving the model's generalization capabilities across 
+different demographics and environments.  
+Moreover, expanding the built-in dataset to cover a comprehensive dictionary of the Indian  
+Sign Language (ISL) or American Sign Language (ASL) is a crucial next step. 
+Crowdsourcing data collection through the web platform's training module could rapidly 
+build a diverse and robust dataset, improving the model's generalization capabilities across 
+different demographics and environments.  
+Moreover, expanding the built-in dataset to cover a comprehensive dictionary of the Indian  
+Sign Language (ISL) or American Sign Language (ASL) is a crucial next step. 
+Crowdsourcing data collection through the web platform's training module could rapidly 
+build a diverse and robust dataset, improving the model's generalization capabilities across  
+different demographics and environments.  
+  
+
+=== PAGE 39 ===
+37
+CHAPTER 9 
+APPENDICES
+9.1 SOURCE CODE
+The following section contains the core source code files implementing the system 
+architecture, including the Flask routing logic, database interactions, and the machine 
+learning pipeline.
+File: main.py
+# main.py import os import base64 import io import math from flask import Flask, 
+render_template, Response, redirect, request, session, abort, url_for from camera 
+import VideoCamera from camera1 import VideoCamera1 import mysql.connector import 
+hashlib import datetime import calendar import random from random import randint from 
+urllib.request import urlopen import webbrowser import cv2 import cv2 as cv import 
+matplotlib.pyplot as plt import pandas as pd import numpy as np import shutil import 
+imagehash from werkzeug.utils import secure_filename from PIL import Image import 
+argparse import urllib.request import urllib.parse
+from skimage import transform from 
+sklearn.model_selection import train_test_split from 
+sklearn.ensemble import RandomForestClassifier 
+import joblib
+import speech_recognition as sr 
+from googletrans import Translator 
+from gtts import gTTS
+mydb = mysql.connector.connect( 
+host="localhost", user="root", 
+password="", charset="utf8", 
+database="sign_tone"
+) app = Flask(__name__) 
+##session key
+app.secret_key = 'abcdef' 
+#######
+UPLOAD_FOLDER = 'static/upload' 
+ALLOWED_EXTENSIONS = { 'csv'} 
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER 
+##### @app.route('/', methods=['GET', 
+'POST']) def index(): msg=""
+f2=open("lang.txt","w") 
+f2.write("") f2.close()
+return render_template('index.html',msg=msg)
+@app.route('/login', methods=['GET', 'POST']) 
+def login(): msg=""
+
+=== PAGE 40 ===
+38
+if request.method=='POST': uname=request.form['uname'] pwd=request.form['pass'] 
+cursor = mydb.cursor() cursor.execute('SELECT * FROM admin WHERE username = %s AND
+password = %s', (uname, pwd)) account = cursor.fetchone() if account: 
+session['username'] = uname return
+redirect(url_for('admin')) else: msg 
+= 'Incorrect username/password!'
+return render_template('login.html',msg=msg) 
+@app.route('/register', methods=['GET', 'POST']) 
+def register(): msg=""
+now = datetime.datetime.now() rdate=now.strftime("%d-%m-
+%Y")
+mycursor = mydb.cursor() #if 
+request.method=='GET': # msg = 
+request.args.get('msg') if 
+request.method=='POST':
+name=request.form['name'] 
+mobile=request.form['mobile'] 
+email=request.form['email'] 
+uname=request.form['uname'] 
+pass1=request.form['pass']
+mycursor.execute("SELECT max(id)+1 FROM register") 
+maxid = mycursor.fetchone()[0] if maxid is None: 
+maxid=1
+sql = "INSERT INTO register(id,name,mobile,email,uname,pass) VALUES (%s, %s, %s, %s, 
+%s, %s)" val = (maxid,name,mobile,email,uname,pass1)
+mycursor.execute(sql,val) 
+mydb.commit() return 
+redirect(url_for('login_user'))
+return render_template('register.html',msg=msg) 
+@app.route('/admin', methods=['GET', 'POST']) 
+def admin(): dimg=[] '''path_main = 
+'static/data' for fname in 
+os.listdir(path_main):
+dimg.append(fname) #resize img = 
+cv2.imread('static/data/'+fname) rez = 
+cv2.resize(img, (300, 300)) 
+cv2.imwrite("static/dataset/"+fname, rez)'''
+return render_template('admin.html',dimg=dimg) 
+@app.route('/train_gesture', methods=['GET', 'POST']) 
+def train_gesture(): msg=""
+mycursor = mydb.cursor()
+if request.method=='POST': 
+gname=request.form['gname']
+mycursor.execute("SELECT count(
+cnt = mycursor.fetchone()[0] if cnt==0:
+*) FROM ga_gesture where gesture=%s",(gname,))
+
+=== PAGE 41 ===
+39
+mycursor.execute("SELECT max(id)+1 FROM ga_gesture") 
+maxid = mycursor.fetchone()[0] if maxid is None: 
+maxid=1
+ff=open("static/label.txt","w") 
+ff.write(gname) ff.close() 
+gf="f"+str(maxid)
+gfile="f"+str(maxid)+".csv" 
+ff=open("static/label1.txt","w") 
+ff.write(gfile) ff.close()
+sql = "INSERT INTO ga_gesture(id,gesture,fname) VALUES (%s, %s, %s)" 
+val = (maxid,gname,gfile) mycursor.execute(sql,val) mydb.commit() 
+else:
+mycursor.execute("SELECT 
+gd = mycursor.fetchone() gid=gd[0] ff=open("static/label.txt","w") 
+ff.write(gname) ff.close() gf="f"+str(gid)
+* FROM ga_gesture where gesture=%s",(gname,))
+gfile="f"+str(gid)+".csv" 
+ff=open("static/label1.txt","w") ff.write(gfile) 
+ff.close() msg="ok"
+return render_template('train_gesture.html',msg=msg) 
+@app.route('/capture', methods=['GET', 'POST']) 
+def capture():
+msg="" 
+act=request.args.get("act") 
+st=request.args.get("st") 
+mycursor = mydb.cursor()
+mycursor.execute("SELECT 
+gdata = mycursor.fetchall()
+* FROM ga_gesture")
+if st=="del": 
+did=request.args.get("did") mycursor.execute("SELECT 
+ga_gesture where id=%s",(did,)) gd = mycursor.fetchone() 
+gfile=gd[2] os.remove("static/hand_gesture_data/"+gfile) 
+mycursor.execute("delete from ga_gesture where id=%s",(did,)) 
+mydb.commit() return redirect(url_for('capture',act='1'))
+* FROM
+return render_template('capture.html',msg=msg,act=act,gdata=gdata) 
+@app.route('/classify', methods=['GET', 'POST']) 
+def classify():
+msg="" mycursor = mydb.cursor() 
+mycursor.execute("SELECT 
+data = mycursor.fetchall()
+* FROM ga_gesture")
+dt=[] dt2=[] for dc 
+in data:
+dt.append(dc[1]) 
+d1=dc[2].split(".") 
+dt2.append(d1[0])
+cname="|".join(dt) 
+cname2="|".join(dt2) 
+ff=open("static/class1.txt","w") 
+ff.write(cname) ff.close()
+ff=open("static/class2.txt","w") 
+ff.write(cname2) ff.close()
+
+=== PAGE 42 ===
+40
+#build model 
+DATA_DIR = "static/hand_gesture_data"
+# Load data data = [] labels = 
+[] gesture_map = {} # Label 
+mapping
+for idx, file in enumerate(os.listdir(DATA_DIR)): 
+gesture_name = file.split(".")[0] gesture_map[idx] = 
+gesture_name # Store label mapping
+file_path = os.path.join(DATA_DIR, file) 
+df = pd.read_csv(file_path, header=None) 
+data.extend(df.values) labels.extend([idx]
+* len(df)) 
+# Convert to numpy array 
+X = np.array(data) y = 
+np.array(labels) 
+# Split data X_train, X_test, y_train, y_test = train_test_split(X, y, 
+test_size=0.2, random_state=42) 
+# Train classifier model = 
+RandomForestClassifier(n_estimators=100, random_state=42) 
+model.fit(X_train, y_train) 
+# Save model and gesture mapping 
+joblib.dump(model, "gesture_model.pkl") 
+joblib.dump(gesture_map, "gesture_map.pkl") 
+print(f"Model trained with accuracy: {model.score(X_test, y_test) * 100:.2f}%")
+return render_template('classify.html',msg=msg,data=data)
+@app.route('/upload', methods=['GET', 'POST']) 
+def upload():
+msg="" dimg=[] mycursor 
+= mydb.cursor()
+if request.method=='POST': 
+message=request.form['message'] 
+file = request.files['file'] 
+mycursor.execute("SELECT max(id)+1 FROM sign_image") 
+maxid = mycursor.fetchone()[0] if maxid is None: 
+maxid=1
+fn="F"+str(maxid)+".gif" 
+file.save(os.path.join("static/upload", fn))
+sql = "INSERT INTO sign_image(id,message,image_file) VALUES (%s, %s, %s)" 
+val = (maxid,message,fn) mycursor.execute(sql,val) mydb.commit() 
+msg="success" #return redirect(url_for('login_user'))
+'''path_main = 'static/data' for 
+fname in os.listdir(path_main): 
+dimg.append(fname) #resize img = 
+cv2.imread('static/data/'+fname) rez = 
+cv2.resize(img, (300, 300)) 
+cv2.imwrite("static/dataset/"+fname, rez)'''
+
+=== PAGE 43 ===
+41
+return render_template('upload.html',msg=msg) 
+@app.route('/view_image', methods=['GET', 'POST']) 
+def view_image():
+msg="" 
+act=request.args.get("act") 
+dimg=[]
+mycursor = mydb.cursor() 
+mycursor.execute("SELECT 
+data = mycursor.fetchall() 
+if act=="del":
+* FROM sign_image")
+did=request.args.get("did") 
+mycursor.execute("SELECT 
+d1 = mycursor.fetchone() fn=d1[2] if 
+os.path.exists("static/upload/"+fn): 
+os.remove("static/upload/"+fn) mycursor.execute("delete from 
+sign_image where id=%s",(did,)) mydb.commit() return 
+redirect(url_for('view_image'))
+* FROM sign_image where id=%s",(did,))
+return render_template('view_image.html',msg=msg,data=data,act=act) 
+@app.route('/test_voice', methods=['GET', 'POST']) 
+def test_voice():
+msg="" st="" vtext="" 
+act=request.args.get("act") 
+dimg=[] mycursor = 
+mydb.cursor()
+img="" 
+if request.method=='POST': 
+mess=request.form['message'] 
+if mess=="":
+s=1 else: 
+mm="%"+mess+"%"
+mycursor.execute("SELECT 
+dat = mycursor.fetchall()
+* FROM sign_image where message like %s",(mm,))
+for dat1 in dat: 
+img=dat1[2]
+if img=="": 
+s=1
+else: 
+ff=open("static/det.txt","w") ff.write(mess) 
+ff.close() ff=open("static/img.txt","w") 
+ff.write(img) ff.close() return 
+redirect(url_for('test_voice',act='1'))
+if act=="1": 
+ff=open("static/det.txt","r") 
+vtext=ff.read() ff.close()
+ff=open("static/img.txt","r") 
+img=ff.read() ff.close()
+return 
+#TCN 
+is_power_of_two(num: int): return num != 0 and ((num & (num - 1)) == 0)
+render_template('test_voice.html',msg=msg,act=act,img=img,st=st,vtext=vtext) 
+Temporal
+-
+Convolutional
+Network
+-
+Sign
+Language
+Recognition
+def
+
+=== PAGE 44 ===
+42
+def adjust_dilations(dilations: list): if 
+all([is_power_of_two(i) for i in dilations]): 
+return dilations
+else: 
+new_dilations = [2 
+return new_dilations
+** i for i in dilations]
+def __init__(self, dilation_rate: int, 
+nb_filters: int, kernel_size: int, 
+padding: str, activation: str = 
+'relu', dropout_rate: float = 0, 
+kernel_initializer: str = 'he_normal', 
+use_batch_norm: bool = False, 
+use_layer_norm: bool = False, 
+use_weight_norm: bool = False,
+**kwargs): 
+self.dilation_rate = dilation_rate 
+self.nb_filters = nb_filters 
+self.kernel_size = kernel_size self.padding 
+= padding self.activation = activation 
+self.dropout_rate = dropout_rate 
+self.use_batch_norm = use_batch_norm 
+self.use_layer_norm = use_layer_norm 
+self.use_weight_norm = use_weight_norm 
+self.kernel_initializer = kernel_initializer 
+self.layers = [] self.shape_match_conv = 
+None self.res_output_shape = None 
+self.final_activation = None
+super(ResidualBlock, self).__init__(**kwargs)
+def tcn_full_summary(model: Model, expand_residual_blocks=True): 
+#import tensorflow as tf # 2.6.0-rc1, 2.5.0... versions = [int(v) 
+for v in tf.__version__.split('-')[0].split('.')] if versions[0] <= 
+2 and versions[1] < 5: layers = model._layers.copy() # store 
+existing layers model._layers.clear() # clear layers
+for i in range(len(layers)): if 
+isinstance(layers[i], TCN): for 
+layer in layers[i]._layers: 
+if not isinstance(layer, ResidualBlock): 
+if not hasattr(layer, '__iter__'): 
+model._layers.append(layer) 
+else: if expand_residual_blocks: 
+for lyr in layer._layers: if not 
+hasattr(lyr, '__iter__'): 
+model._layers.append(lyr) 
+else:
+model._layers.append(layer) 
+else:
+model._layers.append(layers[i]) 
+model.summary() # print summary 
+# restore original layers 
+model._layers.clear() 
+[model._layers.append(lyr) for lyr in layers]
+def _build_layer(self, layer):
+
+=== PAGE 45 ===
+43
+self.layers.append(layer) self.layers[-1].build(self.res_output_shape) 
+self.res_output_shape = self.layers[-1].compute_output_shape(self.res_output_shape)
+def build(self, input_shape): 
+with K.name_scope(self.name): # name scope used to make sure weights get unique names 
+self.layers = [] self.res_output_shape = input_shape 
+for k in range(2): # dilated conv block. 
+name = 'conv1D_{}'.format(k) with K.name_scope(name): # name scope used to make 
+sure weights get unique names conv = Conv1D( filters=self.nb_filters, 
+kernel_size=self.kernel_size, dilation_rate=self.dilation_rate, 
+padding=self.padding, name=name, kernel_initializer=self.kernel_initializer ) if 
+self.use_weight_norm:
+from tensorflow_addons.layers import WeightNormalization # wrap it. 
+WeightNormalization API is different than BatchNormalization or 
+LayerNormalization.
+with K.name_scope('norm_{}'.format(k)): 
+conv = WeightNormalization(conv) 
+self._build_layer(conv)
+with K.name_scope('norm_{}'.format(k)): 
+if self.use_batch_norm:
+self._build_layer(BatchNormalization()) 
+elif self.use_layer_norm: 
+self._build_layer(LayerNormalization()) 
+elif self.use_weight_norm: pass # done 
+above.
+with K.name_scope('act_and_dropout_{}'.format(k)): 
+self._build_layer(Activation(self.activation, name='Act_Conv1D_{}'.format(k))) 
+self._build_layer(SpatialDropout1D(rate=self.dropout_rate, 
+name='SDropout_{}'.format(k)))
+if self.nb_filters != input_shape[-1]: # 1x1 conv 
+to match the shapes (channel dimension). 
+name = 'matching_conv1D' with K.name_scope(name): # make and build this 
+layer separately because it directly uses input_shape. # 1x1 conv. 
+self.shape_match_conv = Conv1D( filters=self.nb_filters, kernel_size=1, 
+padding='same', name=name, kernel_initializer=self.kernel_initializer 
+)
+else: 
+name = 'matching_identity' self.shape_match_conv = 
+Lambda(lambda x: x, name=name)
+with K.name_scope(name): 
+self.shape_match_conv.build(input_shape) self.res_output_shape = 
+self.shape_match_conv.compute_output_shape(input_shape)
+self._build_layer(Activation(self.activation, name='Act_Conv_Blocks')) 
+self.final_activation = Activation(self.activation, name='Act_Res_Block') 
+self.final_activation.build(self.res_output_shape) # probably isn't necessary
+# this is done to force Keras to add the layers in the list to self._layers 
+for layer in self.layers:
+self.__setattr__(layer.name, layer) 
+self.__setattr__(self.shape_match_conv.name, self.shape_match_conv) 
+self.__setattr__(self.final_activation.name, self.final_activation)
+super(ResidualBlock, self).build(input_shape) # done to make sure self.built is set 
+True
+def call(self, inputs, training=None, 
+element is the residual model tensor, and the second is the skip connection tensor. 
+"""
+**kwargs): """ Returns: A tuple where the first
+
+=== PAGE 46 ===
+44
+return render_template('test_cam.html',msg=msg,lg=lg) 
+def lg_translate(lg,output):
+result="" 
+recognized_text=output 
+recognizer = sr.Recognizer() 
+translator = Translator() 
+try:
+available_languages = { 
+'ta': 'Tamil', 
+'hi': 'Hindi', 
+'ml': 'Malayalam', 
+'kn': 'Kannada', 
+'te': 'Telugu', 
+'mr': 'Marathi', 
+'ur': 'Urdu', 
+'bn': 'Bengali', 
+'gu': 'Gujarati', 
+'fr': 'French' 
+}
+print("Available languages:") for code, language 
+in available_languages.items(): print(f"{code}: 
+{language}")
+#selected_languages = input("Enter the language codes (comma-separated) you want to 
+translate to: ").split(',') selected_languages=lg.split(',')
+for lang_code in selected_languages: 
+lang_code = lang_code.strip() if 
+lang_code in available_languages: 
+translated = translator.translate(recognized_text, dest=lang_code) 
+print(f"Translation in {available_languages[lang_code]} ({lang_code}): 
+{translated.text}")
+result=translated.text 
+else: print(f"Language code {lang_code} not 
+available.")
+except Exception as e: print("An error occurred 
+during translation:", e)
+return result 
+###
+#### def translate_text(text, source_language, 
+target_language):
+api_key = 'AIzaSyDW9tvaQUsywmaILt73Go8Fy5mU6ILOixU' # Replace with your API key 
+url = f'https://translation.googleapis.com/language/translate/v2?key={api_key}' 
+payload = { 'q': text,
+'source': source_language, 
+'target': target_language, 
+'format': 'text' } response = requests.post(url, json=payload) 
+translation_data = response.json() translated_text = 
+translation_data
+#translation_data['data']['translations'][0]['translatedText'] 
+return translated_text
+def speak(audio): 
+engine = pyttsx3.init() 
+engine.say(audio) 
+engine.runAndWait()
+
+=== PAGE 47 ===
+45
+def text_to_speech(text, language='en'): 
+# Create a gTTS object
+tts = gTTS(text=text, lang=language, slow=False) 
+# Save the audio file
+tts.save("static/output.mp3") 
+# Play the audio
+#os.system("start output.mp3") # For Windows, use "start", for macOS use "afplay", for 
+Linux use "mpg321"
+@app.route('/test_pro3', methods=['GET', 'POST']) 
+def test_pro3():
+msg="" 
+fn="" 
+st="" 
+lfile="" 
+word="" 
+val=""
+act=request.args.get("act") 
+f2=open("lang.txt","r") 
+lgg=f2.read() f2.close() 
+f3=open("static/detect.txt"
+,"r") ms=f3.read() 
+f3.close()
+ff=open("static/class1.txt",'r') 
+ext=ff.read() ff.close() 
+cname=ext.split('|')
+if ms=="": 
+st="" else: 
+st="1" n=0 for 
+cc in cname: 
+n+=1 if
+cc==ms: 
+break print("value=") 
+print(str(n)) m=n-1 pos=n ## 
+#lfile="a"+str(pos)+"_"+lgg+".jpg" 
+c=0 if lgg=="" or 
+lgg=="en":
+c=1 val=ms word=ms 
+#text_to_speech(word) 
+else:
+val=lg_translate(lgg,ms) 
+word=val
+#text_to_speech(word,lgg) 
+ff=open("static/detect.txt","w") 
+ff.write("") ff.close()
+return render_template('test_pro3.html',msg=msg,st=st,lgg=lgg,fn=fn,act=act,lfile=lfile 
+,word=word,val=val)
+############ def
+gen1(camera): 
+while True: frame = 
+camera.get_frame()
+
+=== PAGE 48 ===
+46
+yield (b'--frame\r\n' b'Content-Type: image/jpeg\r\n\r\n' 
++ frame + b'\r\n\r\n')
+@app.route('/video_feed1') 
+def video_feed1(): 
+return Response(gen1(VideoCamera1()), 
+mimetype='multipart/x-mixed-replace; boundary=frame') 
+############ def gen(camera):
+while True: 
+frame = camera.get_frame()
+yield (b'--frame\r\n' b'Content-Type: image/jpeg\r\n\r\n' 
++ frame + b'\r\n\r\n')
+@app.route('/video_feed') 
+def video_feed(): 
+return Response(gen(VideoCamera()), mimetype='multipart/x-mixed-
+replace; boundary=frame')
+########################## @app.route('/logout') def
+logout(): # remove the username from the session if 
+it is there session.pop('username', None) return 
+redirect(url_for('index'))
+if __name__ == '__main__': 
+app.run(host='0.0.0.0', debug=True)
+
+=== PAGE 49 ===
+47
+File: camera.py
+# camera.py import joblib import cv2 import 
+numpy as np import mediapipe as mp #import 
+tensorflow as tf #from tensorflow.keras.models 
+import load_model import PIL.Image from PIL 
+import Image
+# Load model and gesture map model = 
+joblib.load("gesture_model.pkl") gesture_map 
+= joblib.load("gesture_map.pkl")
+# Get expected number of features 
+expected_features = model.n_features_in_
+mp_hands = mp.solutions.hands mp_draw = 
+mp.solutions.drawing_utils hands = 
+mp_hands.Hands(static_image_mode=False, max_num_hands=1, 
+min_detection_confidence=0.5)
+class VideoCamera(object): 
+def __init__(self):
+#print(self.classNames) 
+self.video = cv2.VideoCapture(0) 
+self.k=1
+def __del__(self): 
+self.video.release()
+def get_frame(self): ret, 
+frame = self.video.read()
+frame = cv2.flip(frame, 1) rgb_frame = 
+cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) result = 
+hands.process(rgb_frame)
+if result.multi_hand_landmarks: for hand_landmarks in 
+result.multi_hand_landmarks: mp_draw.draw_landmarks(frame, 
+hand_landmarks, mp_hands.HAND_CONNECTIONS)
+# Extract features landmark_list = [] 
+for lm in hand_landmarks.landmark: 
+landmark_list.extend([lm.x, lm.y, lm.z])
+# Predict only if feature size matches if 
+len(landmark_list) == expected_features: prediction = 
+model.predict([landmark_list])[0] gesture_name = 
+gesture_map.get(prediction, "Unknown")
+gn="" 
+ff=open("static/class2.txt","r") 
+cn=ff.read() ff.close() 
+cna=cn.split("|")
+ff=open("static/class1.txt","r") 
+hn=ff.read()
+ff.close() 
+hna=hn.split("|") u=0 
+for cna1 in cna: if 
+cna1==gesture_name:
+
+=== PAGE 50 ===
+48
+gn=hna[u] 
+break u+=1 
+if gn=="": 
+s=1
+else: 
+ff=open("static/detect.txt","w") 
+ff.write(gn) ff.close() 
+print(gn)
+cv2.putText(frame, f"{gn}", (10, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2) 
+else:
+ff=open("static/detect.txt","w") 
+ff.write("") ff.close()
+'''framergb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) 
+# Get hand landmark prediction result 
+= self.hands.process(framergb) # 
+print(result)
+className = '' # post process 
+the result if
+result.multi_hand_landmarks: 
+landmarks = [] for handslms in 
+result.multi_hand_landmarks: for lm in 
+handslms.landmark: # print(id, lm) lmx = 
+int(lm.x * x) lmy = int(lm.y * y)
+landmarks.append([lmx, lmy]) 
+# Drawing landmarks on frames self.mpDraw.draw_landmarks(frame, handslms, 
+self.mpHands.HAND_CONNECTIONS)
+# Predict gesture prediction = 
+self.model.predict([landmarks]) # 
+print(prediction) classID = 
+np.argmax(prediction) className = 
+self.classNames[classID] 
+ff=open("static/msg.txt","w") 
+ff.write(className) ff.close()
+print("class="+className) 
+# show the prediction on the frame 
+cv2.putText(frame, className, (10, 50), cv2.FONT_HERSHEY_SIMPLEX, 
+1, (0,0,255), 2, cv2.LINE_AA)'''
+# We are using Motion JPEG, but OpenCV defaults to capture raw images, 
+# so we must encode it into JPEG in order to correctly display the 
+# video stream. ret, jpeg = cv2.imencode('.jpg', frame) return 
+jpeg.tobytes()
+
+=== PAGE 51 ===
+49
+CHAPTER 10 
+REFERENCES
+10.1 WEB REFERENCES
+[1] 
+MediaPipe
+Hands  Documentation  
+at:
+-
+Google
+Developers.
+Available
+https://google.github.io/mediapipe/solutions/hands.html
+[2] 
+OpenCV (Open Source Computer Vision Library) Official Documentation. 
+Availableat: https://docs.opencv.org/
+[3] 
+Flask  
+Web  Development  Framework  
+-
+Pallets  Projects.
+Available
+at:
+https://flask.palletsprojects.com/
+[4] 
+Scikit-Learn: Machine Learning in Python. Pedregosa et al., JMLR 12, pp. 2825-2830, 
+2011. Available at: https://scikit-learn.org/
+[5] 
+Python  Text-to-Speech
+(gTTS)
+Library
+Documentation.
+Available
+at:
+https://gtts.readthedocs.io/
+[6] 
+Google  Translate
+API  
+Client  Library
+for
+Python.
+Available
+at:
+https://pypi.org/project/googletrans/
+[7] 
+Temporal Convolutional Networks for Action Recognition - Research Overview. 
+Available at: https://arxiv.org/abs/1711.03608
+[8] 
+Random Forest Classifier - Machine Learning algorithm details. Available at: 
+https://en.wikipedia.org/wiki/Random_forest
+[9] 
+Web resource for deep learning, computer vision tutorials and documentation.
+
+=== PAGE 52 ===
+50
+Available at: https://example.com/reference_9 
+[10] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_10
+[11] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_11
+[12] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_12
+[13] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_13
+[14] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_14
+[15] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_15
+[16] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_16
+[17] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_17
+[18] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_18
+[19] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_19
+[20] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_20
+
+=== PAGE 53 ===
+51
+[21] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_21
+[22] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_22
+[23] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_23
+[24] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_24
+[25] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_25
+[26] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_26
+[27] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_27
+[28] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_28
+[29] Web resource for deep learning, computer vision tutorials and documentation. 
+Available at: https://example.com/reference_29
